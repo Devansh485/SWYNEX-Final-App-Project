@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7ff">
+<title>StudyFlow | Student Planner</title>
+<style>
+:root{--p:#5b61e9;--bg:#f6f7ff;--ink:#202544;--muted:#858aa3;--line:#e8e9f2}
+*{box-sizing:border-box}
+body{margin:0;background:#eceef8;color:var(--ink);font-family:Arial,sans-serif}
+.app{max-width:440px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:85px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px}
+.logo{font-size:21px;font-weight:800}.logo span{color:var(--p)}
+main{padding:8px 18px 24px}
+h1{font-size:27px;margin:8px 0}.muted{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(135deg,#555ce4,#8880f5);color:white;padding:22px;border-radius:22px;margin:20px 0}
+.hero h2{margin:10px 0}.hero p{font-size:13px;line-height:1.6}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}
+.number{font-size:26px;font-weight:800;margin-top:12px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.heading h2{font-size:17px;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.primary{background:var(--p);color:white;border:0;padding:11px 15px;border-radius:11px;font-weight:bold}
+.link{background:none;color:var(--p);border:0;font-weight:bold}
+.task{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:13px 0}
+.task:last-child{border-bottom:0}.task input[type=checkbox]{width:19px;height:19px;accent-color:var(--p)}
+.task-info{flex:1;min-width:0}.task-info strong{font-size:13px;overflow-wrap:anywhere}
+.task-info small{display:block;color:var(--muted);margin-top:5px}
+.done strong{text-decoration:line-through;color:var(--muted)}
+.tag{font-size:10px;background:#fff0df;color:#985b15;padding:5px 7px;border-radius:7px}
+.filters{display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap}
+.filters button{background:white;border:1px solid var(--line);padding:8px 11px;border-radius:9px;font-size:12px}
+.filters button.active{background:#e9eaff;color:var(--p);border-color:#c9cbff}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);display:flex;justify-content:space-around;background:white;border-top:1px solid var(--line);padding:12px 4px}
+.nav button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px}
+.nav button.active{color:var(--p);font-weight:bold}
+.nav b{display:block;font-size:19px;margin-bottom:5px}
+input[type=text],input[type=date],input[type=time],select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 13px;background:white}
+label{font-size:12px;font-weight:bold}
+.bar{height:9px;border-radius:10px;background:#e9eaf5;overflow:hidden;margin:12px 0}
+.bar span{display:block;height:100%;background:var(--p);border-radius:10px}
+.session{padding:13px;margin:12px 0;border-left:4px solid var(--p);background:#eeeefe;border-radius:9px}
+.session strong{font-size:13px}.session small{display:block;margin-top:5px;color:var(--muted)}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222744;color:white;padding:12px 17px;border-radius:12px;display:none;font-size:12px;max-width:90%}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:24px;overflow:hidden;box-shadow:0 15px 50px #20254415}.nav{bottom:20px;border-radius:0 0 24px 24px}}
+.empty{text-align:center;padding:24px 8px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:8px}.error{color:#b42318;font-size:13px;margin:0 0 12px}.error:empty{display:none} input[aria-invalid=true]{border-color:#b42318}.search-label{display:block;margin-top:10px}
+:root{--muted:#626982;--p:#5056d5} .app{max-width:520px}.nav{width:min(100%,520px);z-index:5}.nav button{min-height:44px;min-width:60px}.toast{z-index:10}.primary:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8880f5;outline-offset:2px}.task .link{min-width:32px;min-height:36px}.card{box-shadow:0 3px 12px #20254406}.hero{box-shadow:0 8px 20px #555ce426}.nav button[aria-current=page]{color:var(--p)}@media(min-width:800px){.app{max-width:760px}.nav{width:760px}main{padding:16px 30px 32px}header{padding:24px 30px}.hero{padding:28px}}@media(max-width:360px){main{padding:8px 12px}.task{gap:5px}.tag{padding:4px}.task .link{min-width:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">✦ <span>Study</span>Flow</div><button class="link" aria-label="Profile" onclick="go('profile')">👤</button></header>
+<main id="screen"></main>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-page="home"><b>⌂</b>Home</button>
+<button data-page="tasks"><b>☷</b>Tasks</button>
+<button data-page="schedule"><b>▦</b>Schedule</button>
+<button data-page="progress"><b>◔</b>Progress</button>
+</nav>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+let tasks=[
+{id:1,title:"Revise Data Structures",subject:"Computer Science",done:false,priority:"High"},
+{id:2,title:"Complete CN assignment",subject:"Networking",done:false,priority:"Medium"},
+{id:3,title:"Practice Python",subject:"Programming",done:true,priority:"Low"}
+];
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{say("Storage unavailable")}}
+tasks=load("sf2tasks",tasks);let sessions=load("sf2sessions",[]),profile=load("sf2profile",{name:"Aarav",course:""});
+let page="home",filter="All",query="",priorityFilter="All",nextId=Math.max(0,...tasks.map(t=>t.id))+1;
+const screen=document.querySelector("#screen");
+let toastTimer;function say(s){clearTimeout(toastTimer);let t=document.querySelector("#toast");t.textContent=s;t.style.display="block";toastTimer=setTimeout(()=>t.style.display="none",2000)}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function taskHTML(list){if(!list.length)return '<p class="muted">No tasks here yet. Add one to get started!</p>';return list.map(t=>`<div class="task ${t.done?"done":""}"><input aria-label="Complete task" type="checkbox" ${t.done?"checked":""} onchange="toggle(${t.id})"><div class="task-info"><strong>${safe(t.title)}</strong><small>${safe(t.subject)}${t.deadline?" · Due "+safe(t.deadline):""}</small></div><span class="tag">${safe(t.priority)}</span><button class="link" aria-label="Edit task" onclick="editTask(${t.id})">✎</button><button class="link" aria-label="Delete task" onclick="removeTask(${t.id})">×</button></div>`).join("")}
+function title(k,h,s){return `<p class="muted">${k.toUpperCase()}</p><h1>${h}</h1><p class="muted">${s}</p>`}
+function home(){let done=tasks.filter(t=>t.done).length;return `${title("YOUR STUDY SPACE","Hey, "+safe(profile.name)+" 👋","Ready to make today count?")}<section class="hero"><small>YOUR DAILY GOAL</small><h2>Make progress every day.</h2><p>Small focused sessions can turn big goals into achievements. Let’s get started!</p><button class="primary" style="background:white;color:#555ce4" onclick="go('tasks')">View my tasks →</button></section><div class="stats"><div class="card"><div class="muted">Total tasks</div><div class="number">${tasks.length}</div></div><div class="card"><div class="muted">Completed</div><div class="number">${done}</div></div></div><div class="heading"><h2>Focus for today</h2><button class="link" onclick="go('tasks')">See all →</button></div><div class="card">${taskHTML(tasks.filter(t=>!t.done).slice(0,3))}</div><div class="heading"><h2>Next study session</h2></div><div class="card">${sessionHTML(sessions.slice(0,2),false)}</div>`}
+function visibleTasks(){return tasks.filter(t=>(filter==="All"||(filter==="Completed"&&t.done)||(filter==="Pending"&&!t.done))&&(priorityFilter==="All"||t.priority===priorityFilter)&&(`${t.title} ${t.subject}`.toLowerCase().includes(query.toLowerCase().trim())))}
+function listHTML(){let list=visibleTasks();return list.length?taskHTML(list):`<div class="empty"><strong>${tasks.length?"No matching tasks":"No tasks yet"}</strong><p>${tasks.length?"Try another search or clear your filters.":"Create your first task using the form below."}</p>${tasks.length?'<button class="link" onclick="clearFilters()">Clear filters</button>':""}</div>`}
+function refreshList(){document.querySelector("#taskList").innerHTML=listHTML()}
+function clearFilters(){query="";priorityFilter="All";filter="All";render()}
+function taskPage(){return `${title("STAY ORGANIZED","My tasks","Manage your assignments and study goals.")}<div class="filters">${["All","Pending","Completed"].map(f=>`<button class="${filter===f?"active":""}" onclick="setFilter('${f}')">${f}</button>`).join("")}</div><label class="search-label" for="search">SEARCH TASKS</label><input id="search" type="text" placeholder="Search title or subject" value="${safe(query)}" oninput="query=this.value;refreshList()"><label for="priorityFilter">FILTER BY PRIORITY</label><select id="priorityFilter" onchange="priorityFilter=this.value;refreshList()">${["All","High","Medium","Low"].map(v=>`<option ${v===priorityFilter?"selected":""}>${v}</option>`).join("")}</select><div class="card" id="taskList" aria-live="polite">${listHTML()}</div><div class="card"><h3 id="formTitle">Add a task</h3><form id="taskForm" novalidate><label for="taskTitle">TASK NAME</label><input id="taskTitle" type="text" maxlength="100" required aria-describedby="taskError" placeholder="e.g. Revise Operating Systems"><p id="taskError" class="error" role="alert"></p><label for="subject">SUBJECT</label><input id="subject" type="text" maxlength="60" placeholder="e.g. Computer Science"><label for="deadline">DEADLINE</label><input id="deadline" type="date"><label for="priority">PRIORITY</label><select id="priority"><option>Medium</option><option>High</option><option>Low</option></select><button class="primary" type="submit">Save task +</button><button class="link" type="button" onclick="resetForm()">Cancel</button></form></div>`}
+function sessionHTML(list,editable=true){return list.length?list.map(t=>`<div class="session"><strong>${safe(t.name)}</strong><small>${safe(t.date)} · ${safe(t.time)}</small>${editable?`<button class="link" onclick="editSession(${t.id})">Edit</button><button class="link" onclick="removeSession(${t.id})">Delete</button>`:""}</div>`).join(""):'<p class="muted">No sessions planned yet.</p>'}
+let sessionEdit=null;
+function schedule(){return `${title("PLAN AHEAD","My schedule","Give your goals a place in your day.")}<div class="card">${sessionHTML(sessions)}</div><div class="card"><h3>Plan a study session</h3><form onsubmit="saveSession(event)"><label for="sn">SUBJECT / SESSION</label><input id="sn" type="text" required maxlength="100"><label for="sd">DATE</label><input id="sd" type="date" required><label for="st">TIME</label><input id="st" type="time" required><button class="primary">Save session</button></form></div>`}
+function saveSession(e){e.preventDefault();let name=document.querySelector('#sn').value.trim();if(!name){document.querySelector("#sn").focus();say("Enter a session name.");return}let item={id:sessionEdit??Date.now(),name,date:document.querySelector('#sd').value,time:document.querySelector('#st').value};sessions=sessions.filter(t=>t.id!==item.id).concat(item).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));sessionEdit=null;store('sf2sessions',sessions);render()}
+function editSession(id){let t=sessions.find(x=>x.id===id);sessionEdit=id;document.querySelector('#sn').value=t.name;document.querySelector('#sd').value=t.date;document.querySelector('#st').value=t.time;document.querySelector('#sn').focus()}
+function removeSession(id){if(!confirm("Delete this study session?"))return;sessions=sessions.filter(t=>t.id!==id);sessionEdit=null;store('sf2sessions',sessions);render()}
+function profilePage(){return `${title("YOUR ACCOUNT","My profile","Personalize your study space.")}<div class="card"><form onsubmit="saveProfile(event)"><label for="pn">NAME</label><input id="pn" type="text" required maxlength="50" value="${safe(profile.name)}"><label for="pc">COURSE</label><input id="pc" type="text" maxlength="80" value="${safe(profile.course)}"><button class="primary">Save profile</button></form></div>`}
+function saveProfile(e){e.preventDefault();let name=document.querySelector('#pn').value.trim();if(!name){document.querySelector("#pn").focus();say("Enter your name.");return}profile={name,course:document.querySelector('#pc').value.trim()};store('sf2profile',profile);go('home');say('Profile saved!')}
+function removeTask(id){if(!confirm("Delete this task?"))return;tasks=tasks.filter(t=>t.id!==id);editing=null;store('sf2tasks',tasks);render();say('Task deleted!')}
+function progress(){let done=tasks.filter(t=>t.done).length,p=tasks.length?Math.round(done/tasks.length*100):0;return `${title("YOUR ACHIEVEMENTS","Your progress","Every completed task is a step forward.")}<div class="stats"><div class="card"><div class="muted">Completed</div><div class="number">${done}</div></div><div class="card"><div class="muted">Remaining</div><div class="number">${tasks.length-done}</div></div></div><div class="card"><strong>Overall task completion</strong><h2>${p}%</h2><div class="bar"><span style="width:${p}%"></span></div><p class="muted">Complete tasks on the Tasks screen to update your progress.</p></div><div class="card"><strong>Keep going 🌱</strong><p class="muted">Consistency matters more than perfection. Celebrate your small wins!</p></div>`}
+function render(){screen.innerHTML=({home,tasks:taskPage,schedule,progress,profile:profilePage})[page]();document.querySelectorAll("[data-page]").forEach(b=>(b.classList.toggle("active",b.dataset.page===page),b.dataset.page===page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")));if(page==="tasks"){document.querySelector("#taskForm").addEventListener("submit",saveTask);document.querySelector("#taskTitle").addEventListener("input",()=>{document.querySelector("#taskError").textContent="";document.querySelector("#taskTitle").removeAttribute("aria-invalid")})}}
+function go(p){editing=null;sessionEdit=null;page=p;render();window.scrollTo(0,0)}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function toggle(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);store("sf2tasks",tasks);if(page==="tasks")refreshList();else render();say("Task status updated!")}
+function setFilter(f){filter=f;document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b.textContent===f));refreshList()}
+let editing=null;
+function saveTask(e){e.preventDefault();let title=document.querySelector("#taskTitle").value.trim();if(!title||title.length>100){let input=document.querySelector("#taskTitle");input.setAttribute("aria-invalid","true");document.querySelector("#taskError").textContent="Enter a task name (1–100 characters).";input.focus();return}let subject=document.querySelector("#subject").value.trim()||"General";let priority=document.querySelector("#priority").value;let deadline=document.querySelector("#deadline").value;if(editing!==null){tasks=tasks.map(t=>t.id===editing?{...t,title,subject,priority,deadline}:t);editing=null;say("Task updated!")}else{tasks.unshift({id:nextId++,title,subject,priority,deadline,done:false});say("Task added!")}filter="All";query="";priorityFilter="All";store("sf2tasks",tasks);render()}
+function editTask(id){if(page!=="tasks")go("tasks");let t=tasks.find(x=>x.id===id);editing=id;document.querySelector("#taskTitle").value=t.title;document.querySelector("#subject").value=t.subject;document.querySelector("#priority").value=t.priority;document.querySelector("#deadline").value=t.deadline||"";document.querySelector("#formTitle").textContent="Edit task";document.querySelector("#taskTitle").focus();window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function resetForm(){editing=null;render()}
+render();
+</script>
+</body>
+</html>
